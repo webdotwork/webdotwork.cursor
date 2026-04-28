@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Генератор идей</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            panel: "#111827"
+          },
+          boxShadow: {
+            glow: "0 0 0 1px rgba(255,255,255,0.08), 0 16px 50px rgba(0,0,0,0.55)"
+          },
+          keyframes: {
+            fadeSlide: {
+              "0%": { opacity: "0", transform: "translateY(10px)" },
+              "100%": { opacity: "1", transform: "translateY(0)" }
+            }
+          },
+          animation: {
+            fadeSlide: "fadeSlide 450ms ease-out"
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 text-slate-100 antialiased">
+  <main class="mx-auto flex min-h-screen w-full max-w-3xl items-center justify-center px-6 py-12">
+    <section class="w-full rounded-3xl border border-white/10 bg-panel/80 p-8 shadow-glow backdrop-blur-xl md:p-10">
+      <p class="mb-2 text-sm uppercase tracking-[0.22em] text-fuchsia-300/80">Creative Mode</p>
+      <h1 class="mb-6 text-3xl font-bold leading-tight md:text-4xl">Генератор идей</h1>
+
+      <div class="rounded-2xl border border-white/10 bg-slate-900/70 p-5 md:p-6">
+        <p class="mb-3 text-xs uppercase tracking-[0.18em] text-slate-400">Текущая идея</p>
+        <p id="ideaText" class="text-lg leading-relaxed text-slate-100 md:text-xl">
+          Создай сервис, который превращает заметки в короткие видео-сценарии для соцсетей.
+        </p>
+      </div>
+
+      <button
+        id="nextIdeaBtn"
+        class="group mt-7 inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-fuchsia-500 via-violet-500 to-cyan-400 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-fuchsia-900/35 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-cyan-500/30 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-slate-900 active:translate-y-0"
+        type="button"
+      >
+        <span class="transition-transform duration-300 group-hover:scale-[1.03]">Новая идея</span>
+      </button>
+
+      <div class="mt-8">
+        <p class="mb-3 text-xs uppercase tracking-[0.18em] text-slate-400">Список идей</p>
+        <ul id="ideasList" class="space-y-2 text-sm text-slate-300"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const ideas = [
+      "Платформа, которая подбирает утренние ритуалы под уровень энергии пользователя.",
+      "Расширение для браузера, автоматически превращающее длинные статьи в карточки для повторения.",
+      "AI-ассистент для команд, который предлагает план спринта на основе прошлых задач.",
+      "Сервис для создания интерактивных резюме с мини-демо проектов прямо в профиле.",
+      "Приложение, которое превращает финансовые цели в квесты с наградами.",
+      "Инструмент для генерации персональных челленджей по обучению новым навыкам."
+    ];
+
+    const ideaText = document.getElementById("ideaText");
+    const ideasList = document.getElementById("ideasList");
+    const nextIdeaBtn = document.getElementById("nextIdeaBtn");
+    let currentIndex = 0;
+
+    function renderIdeasList() {
+      ideasList.innerHTML = "";
+      ideas.forEach((idea, index) => {
+        const li = document.createElement("li");
+        li.className = "rounded-lg border px-3 py-2 transition-colors duration-300 " +
+          (index === currentIndex
+            ? "border-fuchsia-400/50 bg-fuchsia-500/10 text-fuchsia-100"
+            : "border-white/10 bg-slate-800/35");
+        li.textContent = idea;
+        ideasList.appendChild(li);
+      });
+    }
+
+    function animateIdea(text) {
+      ideaText.classList.remove("animate-fadeSlide");
+      ideaText.style.opacity = "0";
+      requestAnimationFrame(() => {
+        ideaText.textContent = text;
+        ideaText.classList.add("animate-fadeSlide");
+        ideaText.style.opacity = "1";
+      });
+    }
+
+    function nextIdea() {
+      const randomStep = Math.floor(Math.random() * (ideas.length - 1)) + 1;
+      currentIndex = (currentIndex + randomStep) % ideas.length;
+      animateIdea(ideas[currentIndex]);
+      renderIdeasList();
+    }
+
+    nextIdeaBtn.addEventListener("click", nextIdea);
+    renderIdeasList();
+  </script>
+</body>
+</html>

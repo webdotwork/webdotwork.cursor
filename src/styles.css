@@ -1,0 +1,45 @@
+.login-page-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.displaced-background {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Логин блок */
+.login-page {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0) !important;
+
+  /* Позиционирование в правом верхнем углу */
+  position: fixed;          /* фиксированная позиция */
+  top: 20px;               /* отступ сверху */
+  right: 20px;             /* отступ справа */
+
+  /* Размеры */
+  width: 350px !important;
+  max-width: 350px !important;
+  min-width: 350px !important;
+  height: auto;            /* высота по содержимому */
+
+  /* Убираем старые margin */
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+
+  /* Внешний вид */
+  /* background: rgba(255, 255, 255, 0.95); */
+  border-radius: 10px;
+  padding: 20px;
+  z-index: 1000;           /* поверх других элементов */
+}

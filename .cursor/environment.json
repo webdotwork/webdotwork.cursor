@@ -1,0 +1,18 @@
+{
+  "name": "react-cra-docker",
+  "type": "docker-compose",
+  "developmentFile": "docker-compose.dev.yml",
+  "productionFile": "docker-compose.yml",
+  "service": "frontend-dev",
+  "commands": {
+    "dev": "docker-compose -f docker-compose.dev.yml up",
+    "build-prod": "docker-compose build",
+    "run-prod": "docker-compose up",
+    "shell": "docker exec -it frontend-dev sh",
+    "logs": "docker-compose logs -f"
+  },
+  "ports": {
+    "dev": 3000,
+    "prod": 80
+  }
+}

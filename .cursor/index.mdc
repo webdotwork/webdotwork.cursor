@@ -1,0 +1,47 @@
+---
+type: always
+---
+
+# Постоянный контекст проекта
+
+## Стек (уже установлен)
+- React 18.2
+- React Router DOM 6.20
+- Three.js 0.164 + @react-three/fiber + @react-three/drei
+- Axios 1.6
+- react-scripts 5.0.1 (Create React App)
+
+## Структура
+src/
+├── components/ # AuthForm, Dashboard, ProtectedRoute, Radio3D, RadioScale, SimpleThreeScene
+├── contexts/ # AuthContext.js
+├── pages/ # Dashboard, Dashboard2, LoginPage, Profile
+├── styles/ # body.css, buttons.css, form.css, input.css, radio.css
+├── api.js # axios настроен, login/register/logout
+├── App.js # роутинг (/login, /dashboard, /profile)
+├── index.js # ReactDOM.render
+└── styles.css # глобальные стили + позиционирование login-page
+
+## Docker окружение
+- Сборка: `docker-compose build`
+- Запуск: `docker-compose up`
+- Порт на хосте: 80 → nginx → React build
+- Тома (volumes): монтируются src/ и public/, node_modules изолирован
+- API бэкенд ожидается на `http://localhost:5000` (вне сети app-network)
+
+## Текущие команды (внутри контейнера или локально)
+- `npm start` — запуск dev-сервера (CRA)
+- `npm run build` — production сборка в build/
+
+## Правила для AI
+1. Никогда не запрашивай анализ проекта повторно
+2. Все изменения вносятся в src/
+3. При добавлении компонентов — создавай .js файлы (не .jsx)
+4. Для стилей используй существующие CSS файлы по назначению:
+   - body.css — для тегов body/html
+   - buttons.css — для кнопок
+   - form.css — для форм
+   - input.css — для полей ввода
+5. API запросы добавляй в src/api.js
+6. Новые страницы — в src/pages/
+7. Проверка auth — через ProtectedRoute

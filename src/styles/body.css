@@ -1,0 +1,17 @@
+body {
+  /* Базовый фон под WebGL-сценой */
+  background-color: #000;
+
+  /* РАЗМЕРЫ */
+  height: 100vh; /* 100% высоты окна */
+  width: 100vw;  /* 100% ширины окна */
+
+  /* ОТКЛЮЧАЕМ СКРОЛЛ */
+  overflow: hidden;
+
+  /* ДЛЯ СОДЕРЖИМОГО */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}

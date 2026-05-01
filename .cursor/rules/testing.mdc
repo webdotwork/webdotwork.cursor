@@ -1,0 +1,7 @@
+---
+type: auto
+globs: **/*.test.ts, **/*.spec.ts
+---
+# Тестирование
+- Использовать Vitest
+- Тесты описывать в формате AAA (Arrange-Act-Assert)
